@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPilot — Smart Ride Management for Captains</title>
+    <meta name="description" content="AutoPilot helps ride-hailing captains monitor, filter, and auto-accept rides. ₹199/month subscription.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        /* -- Design tokens -- */
+        :root {
+            --color-bg: #FFFDF7;
+            --color-surface: #FFFFFF;
+            --color-primary: #FFCC00;
+            --color-primary-dark: #E6B800;
+            --color-text: #1A1A1A;
+            --color-text-secondary: #5C5C5C;
+            --color-text-muted: #8A8A8A;
+            --color-border: #F0EDE6;
+            --color-accent-green: #22C55E;
+            --color-accent-orange: #F59E0B;
+            --color-accent-blue: #3B82F6;
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            /* Single-column card layout, yellow accent, clean utility feel */
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* -- Nav -- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 253, 247, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .nav-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--color-text);
+        }
+
+        .nav-logo {
+            width: 36px;
+            height: 36px;
+            background: var(--color-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .nav-brand span {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 20px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text-secondary);
+            font-weight: 500;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-text);
+        }
+
+        /* -- Hero -- */
+        .hero {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 80px 24px 60px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 100px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            margin-bottom: 28px;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--color-accent-green);
+            border-radius: 50%;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: clamp(36px, 6vw, 56px);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            text-wrap: balance;
+        }
+
+        .hero h1 .highlight {
+            color: var(--color-primary-dark);
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            max-width: 540px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--color-primary);
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 14px 32px;
+            border-radius: 12px;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .hero-cta:hover {
+            background: var(--color-primary-dark);
+        }
+
+        .hero-cta:active {
+            transform: scale(0.98);
+        }
+
+        /* -- Features -- */
+        .features {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 60px 24px 80px;
+        }
+
+        .features h2 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 12px;
+            text-wrap: balance;
+        }
+
+        .features > p {
+            text-align: center;
+            color: var(--color-text-secondary);
+            margin-bottom: 48px;
+            font-size: 16px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .feature-icon.yellow { background: #FFF8DB; }
+        .feature-icon.green { background: #DCFCE7; }
+        .feature-icon.blue { background: #DBEAFE; }
+        .feature-icon.orange { background: #FEF3C7; }
+        .feature-icon.purple { background: #F3E8FF; }
+        .feature-icon.red { background: #FEE2E2; }
+
+        .feature-card h3 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* -- How it works -- */
+        .how-it-works {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .how-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .how-inner h2 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 48px;
+            text-wrap: balance;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            counter-reset: step;
+        }
+
+        .step {
+            text-align: center;
+            counter-increment: step;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+
+        .step h3 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .step p {
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* -- Pricing -- */
+        .pricing {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .pricing h2 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .pricing > p {
+            text-align: center;
+            color: var(--color-text-secondary);
+            margin-bottom: 40px;
+            font-size: 16px;
+        }
+
+        .pricing-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--color-surface);
+            border: 2px solid var(--color-border);
+            border-radius: 20px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--color-primary);
+        }
+
+        .pricing-left {
+            text-align: center;
+        }
+
+        .pricing-card .plan-name {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .pricing-card .price {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 48px;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .pricing-card .price-period {
+            color: var(--color-text-muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+
+        .pricing-features .check {
+            color: var(--color-accent-green);
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .pricing-cta {
+            display: block;
+            width: 100%;
+            background: var(--color-primary);
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: auto;
+        }
+
+        .pricing-cta:hover {
+            background: var(--color-primary-dark);
+        }
+
+        .pricing-cta.outline {
+            background: transparent;
+            border: 2px solid var(--color-primary);
+        }
+
+        .pricing-cta.outline:hover {
+            background: var(--color-primary);
+        }
+
+        @media (max-width: 600px) {
+            .pricing-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* -- About / Contact -- */
+        .about {
+            background: var(--color-surface);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .about-inner {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .about-inner h2 {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .about-inner > p {
+            text-align: center;
+            color: var(--color-text-secondary);
+            max-width: 640px;
+            margin: 0 auto 40px;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .about-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .about-item {
+            background: var(--color-bg);
+            border-radius: 14px;
+            padding: 24px;
+        }
+
+        .about-item h4 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--color-text-muted);
+            margin-bottom: 6px;
+        }
+
+        .about-item p {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .about-item a {
+            color: var(--color-text);
+            text-decoration: none;
+        }
+
+        .about-item a:hover {
+            text-decoration: underline;
+        }
+
+        /* -- Footer -- */
+        footer {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 32px 24px;
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        footer a {
+            color: var(--color-text-secondary);
+            text-decoration: none;
+        }
+
+        /* -- Responsive -- */
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+            .hero { padding: 48px 20px 40px; }
+            .hero p { font-size: 16px; }
+            .features { padding: 40px 20px 60px; }
+            .how-inner { padding: 60px 20px; }
+            .pricing { padding: 60px 20px; }
+            .about-inner { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">
+                <span>AutoPilot</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            Available on Android
+        </div>
+        <h1>Smart Ride Management<br>for <span class="highlight">Auto Captains</span></h1>
+        <p>AutoPilot monitors ride-hailing app notifications in real time, filters rides by your preferences, and auto-accepts the best matches — so you never miss a good ride.</p>
+        <a href="#pricing" class="hero-cta">
+            Get Started — ₹199/month
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <h2>Everything you need to ride smarter</h2>
+        <p>Powerful tools built specifically for ride-hailing captains.</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon yellow">📡</div>
+                <h3>Real-Time Ride Monitoring</h3>
+                <p>Automatically captures and parses ride notifications from any ride-hailing app. Extracts fare, pickup, drop, distance, and duration instantly.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green">🎯</div>
+                <h3>Smart Ride Filters</h3>
+                <p>Set minimum fare and maximum ride distance thresholds. Only rides that match your criteria get through — skip the low-value ones automatically.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon blue">⚡</div>
+                <h3>Auto-Accept Matching Rides</h3>
+                <p>When a ride matches your filters, AutoPilot accepts it for you in milliseconds — faster than any manual tap. Never lose a good ride again.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon orange">🔔</div>
+                <h3>Ride Alerts</h3>
+                <p>Get notified about every ride that comes in with detailed breakdowns of fare, distance, and locations. Keep a full history of checked rides.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon purple">🛡️</div>
+                <h3>Single Device Security</h3>
+                <p>Your subscription is tied to one device at a time. If someone logs in elsewhere, your session is secured and you're notified immediately.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon red">🔄</div>
+                <h3>Force Update Protection</h3>
+                <p>Always run the latest version with critical bug fixes and improvements. The app ensures you're never stuck on an outdated build.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="how-inner">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Sign Up &amp; Subscribe</h3>
+                    <p>Create your account with Google Sign-In and activate your monthly plan via secure Razorpay payment.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Set Your Filters</h3>
+                    <p>Configure your minimum fare and maximum distance. AutoPilot will only act on rides that meet your thresholds.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Enable Monitoring</h3>
+                    <p>Grant notification and accessibility permissions. AutoPilot starts watching for ride requests in the background.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Ride &amp; Earn More</h3>
+                    <p>Sit back while AutoPilot filters and accepts the best rides for you. Check your ride history anytime from the dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <h2>Simple, Transparent Pricing</h2>
+        <p>One plan. Everything included. Cancel anytime.</p>
+        <div class="pricing-row">
+            <div class="pricing-card">
+                <div class="plan-name">Free Trial</div>
+                <div class="price">₹0</div>
+                <div class="price-period">for 7 days</div>
+                <ul class="pricing-features">
+                    <li><span class="check">✓</span> Real-time ride monitoring</li>
+                    <li><span class="check">✓</span> Smart fare &amp; distance filters</li>
+                    <li><span class="check">✓</span> Auto-accept matching rides</li>
+                    <li><span class="check">✓</span> Full ride history &amp; alerts</li>
+                    <li><span class="check">✓</span> 7-day full access</li>
+                    <li><span class="check">✓</span> No payment required</li>
+                </ul>
+                <button class="pricing-cta outline" onclick="window.open('https://play.google.com/store','_blank')">Start Free Trial</button>
+            </div>
+            <div class="pricing-card featured">
+                <div class="plan-name">AutoPilot Plan</div>
+                <div class="price">₹199</div>
+                <div class="price-period">per month</div>
+                <ul class="pricing-features">
+                    <li><span class="check">✓</span> Real-time ride monitoring</li>
+                    <li><span class="check">✓</span> Smart fare &amp; distance filters</li>
+                    <li><span class="check">✓</span> Auto-accept matching rides</li>
+                    <li><span class="check">✓</span> Full ride history &amp; alerts</li>
+                    <li><span class="check">✓</span> Secure single-device access</li>
+                    <li><span class="check">✓</span> 30-day access per payment</li>
+                    <li><span class="check">✓</span> Payments via Razorpay (UPI)</li>
+                </ul>
+                <button class="pricing-cta" onclick="window.open('https://play.google.com/store','_blank')">Subscribe Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-inner">
+            <h2>About AutoPilot</h2>
+            <p>AutoPilot is built to help auto-rickshaw and ride-hailing captains save time and earn more. We believe technology should work for the people who drive our cities.</p>
+            <div class="about-details">
+                <div class="about-item">
+                    <h4>Developer</h4>
+                    <p>Parthiban Ramachandran</p>
+                </div>
+                <div class="about-item">
+                    <h4>Platform</h4>
+                    <p>Android (Native Java)</p>
+                </div>
+                <div class="about-item">
+                    <h4>Payment Gateway</h4>
+                    <p>Razorpay (UPI, Secure)</p>
+                </div>
+                <div class="about-item">
+                    <h4>Support</h4>
+                    <p><a href="https://t.me/rideon2026">Telegram: @rideon2026</a></p>
+                </div>
+                <div class="about-item">
+                    <h4>Location</h4>
+                    <p>India</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 AutoPilot by Parthiban Ramachandran. All rights reserved. | <a href="https://t.me/rideon2026">Contact Support</a></p>
+    </footer>
+
+</body>
+</html>
